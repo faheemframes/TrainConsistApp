@@ -1,9 +1,8 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
 
 /**
- * UC3: Track Unique Bogie IDs (Set - HashSet)
- * Key Concepts: HashSet, Set interface, add(), automatic deduplication
+ * UC4: Maintain Ordered Bogie IDs (LinkedList)
+ * Key Concepts: LinkedList, addFirst(), addLast(), add(index), removeFirst(), removeLast()
  */
 public class TrainConsistApp {
 
@@ -14,24 +13,37 @@ public class TrainConsistApp {
         System.out.println("============================================");
         System.out.println();
 
-        // UC3: HashSet enforces uniqueness of bogie IDs
-        Set<String> bogieIds = new HashSet<>();
+        LinkedList<String> consist = new LinkedList<>();
 
-        // Adding bogie IDs — including intentional duplicates
-        bogieIds.add("BG101");
-        bogieIds.add("BG102");
-        bogieIds.add("BG103");
-        bogieIds.add("BG101"); // duplicate — will be ignored
-        bogieIds.add("BG102"); // duplicate — will be ignored
+        consist.addLast("Engine");
+        consist.addLast("Sleeper");
+        consist.addLast("AC");
+        consist.addLast("Cargo");
+        consist.addLast("Guard");
 
         System.out.println("--------------------------------------------");
-        System.out.println("         Bogie ID Registration              ");
+        System.out.println("         Initial Train Consist              ");
         System.out.println("--------------------------------------------");
-        System.out.println("Registered IDs : " + bogieIds);
-        System.out.println("Total Unique   : " + bogieIds.size());
+        System.out.println("Consist : " + consist);
+        System.out.println();
+
+        consist.add(2, "Pantry Car");
+        System.out.println("--------------------------------------------");
+        System.out.println("    After inserting Pantry Car at index 2   ");
+        System.out.println("--------------------------------------------");
+        System.out.println("Consist : " + consist);
+        System.out.println();
+
+        consist.removeFirst();
+        consist.removeLast();
+        System.out.println("--------------------------------------------");
+        System.out.println("  After removing first and last bogies      ");
+        System.out.println("--------------------------------------------");
+        System.out.println("Consist      : " + consist);
+        System.out.println("Total Bogies : " + consist.size());
         System.out.println("--------------------------------------------");
         System.out.println();
-        System.out.println("Duplicates automatically removed by HashSet.");
+        System.out.println("UC4 complete. LinkedList operations demonstrated.");
         System.out.println();
     }
 }
