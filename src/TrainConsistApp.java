@@ -1,22 +1,18 @@
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
- * UC9: Group Bogies by Type (Collectors.groupingBy)
- * Key Concepts: groupingBy(), Stream pipeline, Map output, lambda classification
+ * UC10: Count Total Seats in Train (reduce)
+ * Key Concepts: map(), reduce(), method reference Integer::sum, stream aggregation
  */
 public class TrainConsistApp {
 
     static class Bogie {
         String name;
-        String type;
         int capacity;
 
-        Bogie(String name, String type, int capacity) {
+        Bogie(String name, int capacity) {
             this.name     = name;
-            this.type     = type;
             this.capacity = capacity;
         }
 
@@ -34,10 +30,9 @@ public class TrainConsistApp {
         System.out.println();
 
         List<Bogie> bogies = new ArrayList<>();
-        bogies.add(new Bogie("Sleeper 1",     "Sleeper",     72));
-        bogies.add(new Bogie("Sleeper 2",     "Sleeper",     72));
-        bogies.add(new Bogie("AC Chair 1",    "AC Chair",    56));
-        bogies.add(new Bogie("First Class 1", "First Class", 24));
+        bogies.add(new Bogie("Sleeper",     72));
+        bogies.add(new Bogie("AC Chair",    56));
+        bogies.add(new Bogie("First Class", 24));
 
         System.out.println("--------------------------------------------");
         System.out.println("         All Bogies                         ");
@@ -45,22 +40,22 @@ public class TrainConsistApp {
         bogies.forEach(b -> System.out.println("  " + b));
         System.out.println();
 
-        // UC9: Group by type using Collectors.groupingBy
-        Map<String, List<Bogie>> grouped = bogies.stream()
-                .collect(Collectors.groupingBy(b -> b.type));
+        // UC10: map() extracts capacity, reduce() sums them
+        int totalSeats = bogies.stream()
+                .map(b -> b.capacity)
+                .reduce(0, Integer::sum);
 
         System.out.println("--------------------------------------------");
-        System.out.println("         Bogies Grouped by Type             ");
+        System.out.println("         Total Seating Capacity             ");
         System.out.println("--------------------------------------------");
-        for (Map.Entry<String, List<Bogie>> entry : grouped.entrySet()) {
-            System.out.println("Type : " + entry.getKey());
-            entry.getValue().forEach(b -> System.out.println("   -> " + b));
-        }
+        bogies.forEach(b ->
+                System.out.println("  " + b.name + " : " + b.capacity + " seats"));
         System.out.println("--------------------------------------------");
-        System.out.println("Total Groups : " + grouped.size());
+        System.out.println("Total Seats : " + totalSeats);
+        System.out.println("--------------------------------------------");
         System.out.println();
         System.out.println("Original list unchanged : " + bogies.size() + " bogies.");
-        System.out.println("UC9 complete. groupingBy collector demonstrated.");
+        System.out.println("UC10 complete. Stream reduce aggregation demonstrated.");
         System.out.println();
     }
 }
