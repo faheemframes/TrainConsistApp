@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/Train.iml" filepath="$PROJECT_DIR$/Train.iml" />
+      <module fileurl="file://$PROJECT_DIR$/TrainConsistApp.iml" filepath="$PROJECT_DIR$/TrainConsistApp.iml" />
     </modules>
   </component>
 </project>
