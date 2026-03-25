@@ -1,31 +1,37 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
+/**
+ * UC3: Track Unique Bogie IDs (Set - HashSet)
+ * Key Concepts: HashSet, Set interface, add(), automatic deduplication
+ */
 public class TrainConsistApp {
 
     public static void main(String[] args) {
 
-        // UC2: Create ArrayList for passenger bogies
-        List<String> bogies = new ArrayList<>();
+        System.out.println("============================================");
+        System.out.println("    === Train Consist Management App ===    ");
+        System.out.println("============================================");
+        System.out.println();
 
-        // Step 1: add() — insert bogies
-        bogies.add("Sleeper");
-        bogies.add("AC Chair");
-        bogies.add("First Class");
-        System.out.println("Consist      : " + bogies);
-        System.out.println("Total Bogies : " + bogies.size());
+        // UC3: HashSet enforces uniqueness of bogie IDs
+        Set<String> bogieIds = new HashSet<>();
 
-        // Step 2: remove() — detach AC Chair
-        bogies.remove("AC Chair");
-        System.out.println("Consist      : " + bogies);
-        System.out.println("Total Bogies : " + bogies.size());
+        // Adding bogie IDs — including intentional duplicates
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG103");
+        bogieIds.add("BG101"); // duplicate — will be ignored
+        bogieIds.add("BG102"); // duplicate — will be ignored
 
-        // Step 3: contains() — check existence
-        System.out.println("Contains Sleeper  : " + bogies.contains("Sleeper"));
-        System.out.println("Contains AC Chair : " + bogies.contains("AC Chair"));
-
-        // Step 4: Final state
-        System.out.println("Final Consist : " + bogies);
-        System.out.println("Total Bogies  : " + bogies.size());
+        System.out.println("--------------------------------------------");
+        System.out.println("         Bogie ID Registration              ");
+        System.out.println("--------------------------------------------");
+        System.out.println("Registered IDs : " + bogieIds);
+        System.out.println("Total Unique   : " + bogieIds.size());
+        System.out.println("--------------------------------------------");
+        System.out.println();
+        System.out.println("Duplicates automatically removed by HashSet.");
+        System.out.println();.ps1
     }
 }
