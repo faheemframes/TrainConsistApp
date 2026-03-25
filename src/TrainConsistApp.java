@@ -32,6 +32,6 @@ public class TrainConsistApp {
         System.out.println("--------------------------------------------");
         System.out.println();
         System.out.println("Duplicates automatically removed by HashSet.");
-        System.out.println();.ps1
+        System.out.println();
     }
 }
