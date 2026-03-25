@@ -1,10 +1,10 @@
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
- * UC7: Sort Bogies by Capacity (Comparator)
- * Key Concepts: Bogie class, Comparator, comparingInt(), sort(), lambda expressions
+ * UC8: Filter Passenger Bogies Using Streams
+ * Key Concepts: Stream API, stream(), filter(), lambda, collect(), toList()
  */
 public class TrainConsistApp {
 
@@ -36,21 +36,25 @@ public class TrainConsistApp {
         bogies.add(new Bogie("Sleeper",     72));
 
         System.out.println("--------------------------------------------");
-        System.out.println("         Bogies Before Sorting              ");
+        System.out.println("         All Bogies                         ");
         System.out.println("--------------------------------------------");
         bogies.forEach(b -> System.out.println("  " + b));
         System.out.println();
 
-        // Sort ascending by capacity using Comparator
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        // UC8: Filter bogies with capacity > 60 using Stream
+        List<Bogie> highCapacity = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
         System.out.println("--------------------------------------------");
-        System.out.println("    Bogies Sorted by Capacity (Ascending)   ");
+        System.out.println("    Bogies with Capacity > 60 (Filtered)    ");
         System.out.println("--------------------------------------------");
-        bogies.forEach(b -> System.out.println("  " + b));
+        highCapacity.forEach(b -> System.out.println("  " + b));
+        System.out.println("Total Filtered : " + highCapacity.size());
         System.out.println("--------------------------------------------");
         System.out.println();
-        System.out.println("UC7 complete. Comparator sorting demonstrated.");
+        System.out.println("Original list size unchanged : " + bogies.size());
+        System.out.println("UC8 complete. Stream filter demonstrated.");
         System.out.println();
     }
 }
