@@ -5,28 +5,27 @@ public class TrainConsistApp {
 
     public static void main(String[] args) {
 
-        // ── Welcome Banner ───────────────────────────────────────────────
-        System.out.println("============================================");
-        System.out.println("    === Train Consist Management App ===    ");
-        System.out.println("============================================");
-        System.out.println();
-
-        // ── UC1: Initialize an em
-        // pty List using ArrayList ─────────────────
-        // List<String> is used here as a placeholder for bogie objects.
-        // In later UCs this will be replaced with a proper Bogie type.
+        // UC2: Create ArrayList for passenger bogies
         List<String> bogies = new ArrayList<>();
 
-        // ── Display Initial Consist Summary ──────────────────────────────
-        System.out.println("--------------------------------------------");
-        System.out.println("         Initial Consist Summary            ");
-        System.out.println("--------------------------------------------");
-        System.out.println("Train Status   : Initialized");
-        System.out.println("Total Bogies   : " + bogies.size());
-        System.out.println("--------------------------------------------");
-        System.out.println();
-        System.out.println("Application started successfully.");
-        System.out.println("Ready to manage train consist.");
-        System.out.println();
+        // Step 1: add() — insert bogies
+        bogies.add("Sleeper");
+        bogies.add("AC Chair");
+        bogies.add("First Class");
+        System.out.println("Consist      : " + bogies);
+        System.out.println("Total Bogies : " + bogies.size());
+
+        // Step 2: remove() — detach AC Chair
+        bogies.remove("AC Chair");
+        System.out.println("Consist      : " + bogies);
+        System.out.println("Total Bogies : " + bogies.size());
+
+        // Step 3: contains() — check existence
+        System.out.println("Contains Sleeper  : " + bogies.contains("Sleeper"));
+        System.out.println("Contains AC Chair : " + bogies.contains("AC Chair"));
+
+        // Step 4: Final state
+        System.out.println("Final Consist : " + bogies);
+        System.out.println("Total Bogies  : " + bogies.size());
     }
 }
