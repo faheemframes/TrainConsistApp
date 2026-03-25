@@ -1,8 +1,9 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
- * UC4: Maintain Ordered Bogie IDs (LinkedList)
- * Key Concepts: LinkedList, addFirst(), addLast(), add(index), removeFirst(), removeLast()
+ * UC5: Preserve Insertion Order of Bogies (LinkedHashSet)
+ * Key Concepts: LinkedHashSet, Set interface, insertion order, deduplication
  */
 public class TrainConsistApp {
 
@@ -13,37 +14,23 @@ public class TrainConsistApp {
         System.out.println("============================================");
         System.out.println();
 
-        LinkedList<String> consist = new LinkedList<>();
+        // UC5: LinkedHashSet — unique AND ordered
+        Set<String> formation = new LinkedHashSet<>();
 
-        consist.addLast("Engine");
-        consist.addLast("Sleeper");
-        consist.addLast("AC");
-        consist.addLast("Cargo");
-        consist.addLast("Guard");
+        formation.add("Engine");
+        formation.add("Sleeper");
+        formation.add("Cargo");
+        formation.add("Guard");
+        formation.add("Sleeper"); // duplicate — ignored, order preserved
 
         System.out.println("--------------------------------------------");
-        System.out.println("         Initial Train Consist              ");
+        System.out.println("         Train Formation (Ordered)          ");
         System.out.println("--------------------------------------------");
-        System.out.println("Consist : " + consist);
-        System.out.println();
-
-        consist.add(2, "Pantry Car");
-        System.out.println("--------------------------------------------");
-        System.out.println("    After inserting Pantry Car at index 2   ");
-        System.out.println("--------------------------------------------");
-        System.out.println("Consist : " + consist);
-        System.out.println();
-
-        consist.removeFirst();
-        consist.removeLast();
-        System.out.println("--------------------------------------------");
-        System.out.println("  After removing first and last bogies      ");
-        System.out.println("--------------------------------------------");
-        System.out.println("Consist      : " + consist);
-        System.out.println("Total Bogies : " + consist.size());
+        System.out.println("Formation    : " + formation);
+        System.out.println("Total Bogies : " + formation.size());
         System.out.println("--------------------------------------------");
         System.out.println();
-        System.out.println("UC4 complete. LinkedList operations demonstrated.");
+        System.out.println("Insertion order preserved. Duplicates removed.");
         System.out.println();
     }
 }
